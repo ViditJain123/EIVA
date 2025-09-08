@@ -3,7 +3,7 @@ import uuid
 import logging
 import json
 from datetime import datetime
-from flask import Flask, request, jsonify, make_response
+from flask import Flask, request, jsonify, make_response, send_file
 import whisper
 from flask_cors import CORS, cross_origin
 import numpy as np
@@ -16,6 +16,8 @@ import ollama
 from gtts import gTTS
 import io
 import base64
+import pandas as pd
+from pathlib import Path
 
 # Configure logging
 logging.basicConfig(
@@ -70,36 +72,17 @@ except Exception as e:
     logger.error(f"Failed to load emotion detection model: {str(e)}")
     emotion_model = None
 
-# Global conversation context storage
-conversation_contexts = {}
-
 def get_llama_response(transcript, emotion, session_id=None):
-    """Get three different response types from Llama 3.1 based on emotion and transcript with conversation context"""
+    """Get three different response types from Llama 3.1 based on emotion and transcript"""
     try:
-        # Initialize or get conversation context for this session
-        if session_id not in conversation_contexts:
-            conversation_contexts[session_id] = []
-        
-        # Add the current user message to context
-        conversation_contexts[session_id].append({
-            'role': 'user',
-            'content': transcript,
-            'emotion': emotion
-        })
-        
         # Create system prompt for the conversation
-        system_prompt = """You are a compassionate AI assistant that helps people with their emotions. You maintain context of the conversation and provide supportive, comforting responses based on the user's emotional state. Always respond in the specified JSON format with three different response types and the detected emotion. Make all the responses short and concise. Make sure responses are not more than one or two lines"""
+        system_prompt = """You are a compassionate AI assistant that helps people with their emotions. Provide supportive, comforting responses based on the user's emotional state. Always respond in the specified JSON format with three different response types and the detected emotion. Make all the responses short and concise. Make sure responses are not more than one or two lines"""
         
-        # Build conversation history for context
-        conversation_messages = [{'role': 'system', 'content': system_prompt}]
-        
-        # Add conversation history (last 10 messages to avoid token limits)
-        recent_messages = conversation_contexts[session_id][-10:]
-        for msg in recent_messages:
-            conversation_messages.append({
-                'role': msg['role'],
-                'content': msg['content']
-            })
+        # Build message for current interaction only (no conversation history)
+        conversation_messages = [
+            {'role': 'system', 'content': system_prompt},
+            {'role': 'user', 'content': transcript}
+        ]
         
         # Create emotion-specific instructions for three response types
         emotion_instructions = {
@@ -180,14 +163,6 @@ def get_llama_response(transcript, emotion, session_id=None):
                     "response_type": response_type
                 }
         
-        # Add the first response to conversation context (for continuity)
-        first_response = list(responses.values())[0]
-        conversation_contexts[session_id].append({
-            'role': 'assistant',
-            'content': first_response['response'],
-            'emotion': first_response['emotion_stt']
-        })
-        
         return responses
             
     except Exception as e:
@@ -211,22 +186,7 @@ def get_llama_response(transcript, emotion, session_id=None):
             }
         }
         
-        # Add assistant response to conversation context
-        if session_id in conversation_contexts:
-            conversation_contexts[session_id].append({
-                'role': 'assistant',
-                'content': fallback_responses['neutral']['response'],
-                'emotion': fallback_responses['neutral']['emotion_stt']
-            })
-        
         return fallback_responses
-
-def clear_conversation_context(session_id):
-    """Clear conversation context for a specific session"""
-    if session_id in conversation_contexts:
-        del conversation_contexts[session_id]
-        logger.info(f"Cleared conversation context for session: {session_id}")
-    return True
 
 def text_to_speech(text, emotion="neutral"):
     """Convert text to speech with emotion-appropriate voice settings"""
@@ -319,6 +279,42 @@ def predict_emotion(audio_path):
         logger.error(f"Error predicting emotion: {str(e)}")
         return "unknown"
 
+def save_to_excel(data):
+    """Save interaction data to Excel file"""
+    try:
+        excel_file = 'emotion_detector_data.xlsx'
+        
+        # Create DataFrame with the new data
+        new_row = pd.DataFrame([{
+            'Statement': data.get('statement', ''),
+            'Actual_Emotion': data.get('actual_emotion', ''),
+            'Detected_Emotion': data.get('detected_emotion', ''),
+            'Selected_Response_Type': data.get('selected_response_type', ''),
+            'Selected_Response': data.get('selected_response', ''),
+            'Rating': data.get('rating', 0),
+            'Transcript': data.get('transcript', ''),
+            'Session_ID': data.get('session_id', ''),
+            'Timestamp': data.get('timestamp', datetime.now().isoformat())
+        }])
+        
+        # Check if file exists
+        if Path(excel_file).exists():
+            # Read existing data and append new row
+            existing_df = pd.read_excel(excel_file)
+            updated_df = pd.concat([existing_df, new_row], ignore_index=True)
+        else:
+            # Create new file with headers
+            updated_df = new_row
+        
+        # Save to Excel
+        updated_df.to_excel(excel_file, index=False)
+        logger.info(f"Data saved to Excel file: {excel_file}")
+        return True
+        
+    except Exception as e:
+        logger.error(f"Error saving to Excel: {str(e)}")
+        return False
+
 @app.route('/transcribe', methods=['POST', 'OPTIONS'])
 @cross_origin()
 def transcribe():
@@ -356,28 +352,33 @@ def transcribe():
 
         # Predict emotion
         logger.info(f"Predicting emotion for file: {filename}...")
-        emotion = predict_emotion(filepath)
-        logger.info(f"Emotion prediction completed for file: {filename}, emotion: {emotion}")
+        detected_emotion = predict_emotion(filepath)
+        logger.info(f"Emotion prediction completed for file: {filename}, emotion: {detected_emotion}")
 
         # Get session ID from request headers or generate one
         session_id = request.headers.get('X-Session-ID', 'default_session')
         
-        # Get Llama responses (three different types)
+        # Get target emotion from request headers (for response generation)
+        target_emotion = request.headers.get('X-Target-Emotion', detected_emotion)
+        logger.info(f"Target emotion for response: {target_emotion}, Detected emotion: {detected_emotion}")
+        
+        # Get Llama responses (three different types) - use target emotion for response generation
         logger.info(f"Getting Llama responses for file: {filename} with session: {session_id}...")
-        llama_responses = get_llama_response(result['text'], emotion, session_id)
+        llama_responses = get_llama_response(result['text'], target_emotion, session_id)
         logger.info(f"Llama responses completed for file: {filename}")
 
         # Generate speech for all three LLM responses
         logger.info(f"Generating speech for all LLM responses...")
         tts_results = {}
         for response_type, response_data in llama_responses.items():
-            tts_result = text_to_speech(response_data['response'], emotion)
+            tts_result = text_to_speech(response_data['response'], target_emotion)
             tts_results[response_type] = tts_result
         logger.info(f"Speech generation completed for file: {filename}")
 
         response = jsonify({
             'transcript': result['text'],
-            'emotion': emotion,
+            'emotion': detected_emotion,  # Return the detected emotion for comparison
+            'target_emotion': target_emotion,  # Return the target emotion used for responses
             'llama_responses': llama_responses,
             'tts_audio': tts_results,
             'filename': filename,
@@ -393,16 +394,14 @@ def transcribe():
 @app.route('/clear-context', methods=['POST', 'OPTIONS'])
 @cross_origin()
 def clear_context():
-    """Clear conversation context for a session"""
+    """Clear conversation context for a session (no-op since context is removed)"""
     try:
         session_id = request.headers.get('X-Session-ID', 'default_session')
-        logger.info(f"Clearing context for session: {session_id}")
-        
-        success = clear_conversation_context(session_id)
+        logger.info(f"Clear context requested for session: {session_id} (no context to clear)")
         
         return jsonify({
-            'success': success,
-            'message': f'Context cleared for session: {session_id}',
+            'success': True,
+            'message': f'No context to clear for session: {session_id}',
             'session_id': session_id
         })
         
@@ -430,6 +429,56 @@ def generate_speech():
     except Exception as e:
         logger.error(f"Error generating speech: {str(e)}")
         return jsonify({'error': f'Error generating speech: {str(e)}'}), 500
+
+@app.route('/save-to-excel', methods=['POST', 'OPTIONS'])
+@cross_origin()
+def save_excel_data():
+    """Save rating and interaction data to Excel"""
+    try:
+        data = request.get_json()
+        
+        if not data:
+            return jsonify({'error': 'No data provided'}), 400
+        
+        logger.info(f"Saving data to Excel: {data}")
+        
+        success = save_to_excel(data)
+        
+        if success:
+            return jsonify({
+                'success': True,
+                'message': 'Data saved to Excel successfully'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'error': 'Failed to save data to Excel'
+            }), 500
+        
+    except Exception as e:
+        logger.error(f"Error in save-to-excel endpoint: {str(e)}")
+        return jsonify({'error': f'Error saving data: {str(e)}'}), 500
+
+@app.route('/download-excel', methods=['GET', 'OPTIONS'])
+@cross_origin()
+def download_excel():
+    """Download the Excel file containing all interaction data"""
+    try:
+        excel_file = 'emotion_detector_data.xlsx'
+        
+        if Path(excel_file).exists():
+            return send_file(
+                excel_file,
+                as_attachment=True,
+                download_name='emotion_detector_data.xlsx',
+                mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            )
+        else:
+            return jsonify({'error': 'Excel file not found'}), 404
+        
+    except Exception as e:
+        logger.error(f"Error downloading Excel file: {str(e)}")
+        return jsonify({'error': f'Error downloading file: {str(e)}'}), 500
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=3001)

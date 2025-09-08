@@ -2687,3 +2687,308 @@ Here's the correct JSON format with a supportive message:
 2025-09-08 09:46:32,054 - __main__ - INFO - Speech generation completed successfully
 2025-09-08 09:46:32,055 - __main__ - INFO - Speech generation completed for file: 17f130a5-eb4a-4749-8d00-972af909a119.webm
 2025-09-08 09:46:32,058 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 09:46:32] "POST /transcribe HTTP/1.1" 200 -
+2025-09-08 16:28:57,687 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:28:57,688 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:28:57,688 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:29:01,099 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:29:01,099 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:29:01,211 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:29:01,296 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:3001
+ * Running on http://192.168.1.7:3001
+2025-09-08 16:29:01,296 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-08 16:29:01,315 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:29:05,169 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:29:05,169 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:29:05,169 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:29:09,325 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:29:09,330 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:29:09,408 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:29:09,480 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:29:09,512 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:29:26,532 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:29:26] "OPTIONS /transcribe HTTP/1.1" 200 -
+2025-09-08 16:29:26,536 - __main__ - INFO - Received transcribe request
+2025-09-08 16:29:26,540 - __main__ - INFO - Request files: ['file']
+2025-09-08 16:29:26,540 - __main__ - INFO - File received: recording.webm
+2025-09-08 16:29:26,540 - __main__ - INFO - File extension: .webm
+2025-09-08 16:29:26,541 - __main__ - INFO - Transcribing file: de4b3076-a370-498d-b6fd-ca0f399c9927.webm...
+2025-09-08 16:29:32,121 - __main__ - INFO - Transcription completed for file: de4b3076-a370-498d-b6fd-ca0f399c9927.webm
+2025-09-08 16:29:32,121 - __main__ - INFO - Predicting emotion for file: de4b3076-a370-498d-b6fd-ca0f399c9927.webm...
+2025-09-08 16:29:33,173 - __main__ - INFO - Emotion prediction completed for file: de4b3076-a370-498d-b6fd-ca0f399c9927.webm, emotion: sad
+2025-09-08 16:29:33,174 - __main__ - INFO - Getting Llama responses for file: de4b3076-a370-498d-b6fd-ca0f399c9927.webm with session: session_1757329154750_dr15i2mjt...
+2025-09-08 16:29:43,754 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-08 16:29:43,761 - __main__ - INFO - Received neutral response from Llama 3.1: {
+  "response": "It's okay to feel nostalgic when visiting a place that holds memories. Would you like to share what makes this trip special?",
+  "emotion_stt": "sad",
+  "response_type": "neutral"
+}
+2025-09-08 16:29:47,068 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-08 16:29:47,068 - __main__ - INFO - Received distracting response from Llama 3.1: {
+  "response": "Did you know that the city you're visiting has a hidden street art scene? Explore it and discover vibrant murals to lift your mood!",
+  "emotion_stt": "sad",
+  "response_type": "distracting"
+}
+2025-09-08 16:29:50,310 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-08 16:29:50,310 - __main__ - INFO - Received encouraging response from Llama 3.1: {
+  "response": "It's okay to feel a mix of emotions when revisiting a place you love, but try to focus on the happy memories too!",
+  "emotion_stt": "sad",
+  "response_type": "encouraging"
+}
+2025-09-08 16:29:50,310 - __main__ - INFO - Llama responses completed for file: de4b3076-a370-498d-b6fd-ca0f399c9927.webm
+2025-09-08 16:29:50,310 - __main__ - INFO - Generating speech for all LLM responses...
+2025-09-08 16:29:50,310 - __main__ - INFO - Generating speech for text: It's okay to feel nostalgic when visiting a place ...
+2025-09-08 16:29:51,358 - __main__ - INFO - Speech generation completed successfully
+2025-09-08 16:29:51,359 - __main__ - INFO - Generating speech for text: Did you know that the city you're visiting has a h...
+2025-09-08 16:29:52,630 - __main__ - INFO - Speech generation completed successfully
+2025-09-08 16:29:52,630 - __main__ - INFO - Generating speech for text: It's okay to feel a mix of emotions when revisitin...
+2025-09-08 16:29:53,610 - __main__ - INFO - Speech generation completed successfully
+2025-09-08 16:29:53,610 - __main__ - INFO - Speech generation completed for file: de4b3076-a370-498d-b6fd-ca0f399c9927.webm
+2025-09-08 16:29:53,614 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:29:53] "POST /transcribe HTTP/1.1" 200 -
+2025-09-08 16:30:20,264 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:30:20] "OPTIONS /transcribe HTTP/1.1" 200 -
+2025-09-08 16:30:20,269 - __main__ - INFO - Received transcribe request
+2025-09-08 16:30:20,274 - __main__ - INFO - Request files: ['file']
+2025-09-08 16:30:20,274 - __main__ - INFO - File received: recording.webm
+2025-09-08 16:30:20,275 - __main__ - INFO - File extension: .webm
+2025-09-08 16:30:20,276 - __main__ - INFO - Transcribing file: 29045949-6cac-4082-b682-a4f062f5c462.webm...
+2025-09-08 16:30:25,688 - __main__ - INFO - Transcription completed for file: 29045949-6cac-4082-b682-a4f062f5c462.webm
+2025-09-08 16:30:25,688 - __main__ - INFO - Predicting emotion for file: 29045949-6cac-4082-b682-a4f062f5c462.webm...
+2025-09-08 16:30:26,001 - __main__ - INFO - Emotion prediction completed for file: 29045949-6cac-4082-b682-a4f062f5c462.webm, emotion: angry
+2025-09-08 16:30:26,002 - __main__ - INFO - Getting Llama responses for file: 29045949-6cac-4082-b682-a4f062f5c462.webm with session: session_1757329154750_dr15i2mjt...
+2025-09-08 16:30:29,292 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-08 16:30:29,294 - __main__ - INFO - Received neutral response from Llama 3.1: {
+  "response": "It sounds like this trip isn't going as smoothly as you'd hoped.",
+  "emotion_stt": "angry",
+  "response_type": "neutral"
+}
+2025-09-08 16:30:32,544 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-08 16:30:32,545 - __main__ - INFO - Received distracting response from Llama 3.1: {
+  "response": "Let's plan a fun activity in the city! Have you tried their local street food or visited any famous landmarks?",
+  "emotion_stt": "angry",
+  "response_type": "distracting"
+}
+2025-09-08 16:30:36,199 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-08 16:30:36,200 - __main__ - INFO - Received calming response from Llama 3.1: {
+  "response": "Take a deep breath in, and let the tension release as you exhale. Allow yourself to feel whatever emotions arise, knowing they're valid.",
+  "emotion_stt": "angry",
+  "response_type": "calming"
+}
+2025-09-08 16:30:36,200 - __main__ - INFO - Llama responses completed for file: 29045949-6cac-4082-b682-a4f062f5c462.webm
+2025-09-08 16:30:36,200 - __main__ - INFO - Generating speech for all LLM responses...
+2025-09-08 16:30:36,200 - __main__ - INFO - Generating speech for text: It sounds like this trip isn't going as smoothly a...
+2025-09-08 16:30:36,847 - __main__ - INFO - Speech generation completed successfully
+2025-09-08 16:30:36,847 - __main__ - INFO - Generating speech for text: Let's plan a fun activity in the city! Have you tr...
+2025-09-08 16:30:37,986 - __main__ - INFO - Speech generation completed successfully
+2025-09-08 16:30:37,987 - __main__ - INFO - Generating speech for text: Take a deep breath in, and let the tension release...
+2025-09-08 16:30:40,237 - __main__ - INFO - Speech generation completed successfully
+2025-09-08 16:30:40,237 - __main__ - INFO - Speech generation completed for file: 29045949-6cac-4082-b682-a4f062f5c462.webm
+2025-09-08 16:30:40,240 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:30:40] "POST /transcribe HTTP/1.1" 200 -
+2025-09-08 16:32:09,423 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:32:11,059 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:32:15,914 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:32:15,914 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:32:15,914 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:32:19,134 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:32:19,135 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:32:19,208 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:32:19,279 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:32:19,315 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:32:23,405 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:32:25,159 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:32:28,790 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:32:28,790 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:32:28,790 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:32:31,275 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:32:31,275 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:32:31,339 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:32:31,407 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:32:31,438 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:33:26,858 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:33:27,874 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:33:31,667 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:33:31,667 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:33:31,667 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:33:34,416 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:33:34,416 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:33:34,484 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:33:34,545 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:33:34,575 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:33:43,529 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:33:44,378 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:33:47,705 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:33:47,705 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:33:47,705 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:33:50,422 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:33:50,422 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:33:50,489 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:33:50,549 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:33:50,577 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:33:55,563 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:33:56,316 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:33:59,638 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:33:59,638 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:33:59,638 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:34:01,973 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:34:01,973 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:34:02,039 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:34:02,096 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:34:02,130 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:34:04,281 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:34:05,851 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:34:09,368 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:34:09,368 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:34:09,368 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:34:12,254 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:34:12,254 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:34:12,324 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:34:12,392 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:34:12,426 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:34:27,184 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:34:28,252 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:34:31,584 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:34:31,584 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:34:31,584 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:34:34,519 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:34:34,519 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:34:34,591 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:34:34,655 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:34:34,684 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:34:54,067 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:34:55,613 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:34:58,889 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:34:58,889 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:34:58,889 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:35:01,174 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:35:01,174 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:35:01,240 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:35:01,297 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:35:01,324 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:41:36,947 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:41:38,006 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:41:41,791 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:41:41,791 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:41:41,791 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:41:45,122 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:41:45,123 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:41:45,195 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:41:45,263 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:41:45,298 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:41:55,953 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:41:57,148 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:42:00,947 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:42:00,948 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:42:00,948 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:42:03,240 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:42:03,240 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:42:03,305 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:42:03,369 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:42:03,397 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:42:10,042 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:42:11,160 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:42:14,443 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:42:14,443 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:42:14,443 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:42:16,719 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:42:16,719 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:42:16,782 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:42:16,835 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:42:16,859 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:43:20,548 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:43:21,299 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:43:24,925 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:43:24,925 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:43:24,926 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:43:28,551 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:43:28,551 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:43:28,632 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:43:28,708 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:43:28,741 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:43:57,930 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:43:57,930 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:43:57,930 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:44:01,892 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:44:01,893 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:44:01,968 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:44:35,996 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:44:35,996 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:44:35,996 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:44:38,351 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:44:38,351 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:44:38,411 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:44:38,469 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:3001
+ * Running on http://192.168.1.7:3001
+2025-09-08 16:44:38,469 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-08 16:44:38,477 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:44:41,700 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:44:41,700 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:44:41,700 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:44:45,026 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:44:45,027 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:44:45,127 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:44:45,200 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:44:45,233 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:44:58,065 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:44:58] "OPTIONS /transcribe HTTP/1.1" 200 -
+2025-09-08 16:44:58,069 - __main__ - INFO - Received transcribe request
+2025-09-08 16:44:58,071 - __main__ - INFO - Request files: ['file']
+2025-09-08 16:44:58,071 - __main__ - INFO - File received: recording.webm
+2025-09-08 16:44:58,071 - __main__ - INFO - File extension: .webm
+2025-09-08 16:44:58,072 - __main__ - INFO - Transcribing file: e6eb9acf-6bd3-46c3-8487-e224a4850dbb.webm...
+2025-09-08 16:45:03,383 - __main__ - INFO - Transcription completed for file: e6eb9acf-6bd3-46c3-8487-e224a4850dbb.webm
+2025-09-08 16:45:03,383 - __main__ - INFO - Predicting emotion for file: e6eb9acf-6bd3-46c3-8487-e224a4850dbb.webm...
+2025-09-08 16:45:04,211 - __main__ - INFO - Emotion prediction completed for file: e6eb9acf-6bd3-46c3-8487-e224a4850dbb.webm, emotion: angry
+2025-09-08 16:45:04,211 - __main__ - INFO - Target emotion for response: , Detected emotion: angry
+2025-09-08 16:45:04,211 - __main__ - INFO - Getting Llama responses for file: e6eb9acf-6bd3-46c3-8487-e224a4850dbb.webm with session: session_1757330090298_8lz49oboz...
+2025-09-08 16:45:14,176 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-08 16:45:14,215 - __main__ - INFO - Received neutral response from Llama 3.1: {
+    "response": "Have a great day, get ready to tackle it!",
+    "emotion_state": "neutrality",
+    "response_type": "positive"
+}
+2025-09-08 16:45:16,846 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-08 16:45:16,846 - __main__ - INFO - Received supportive response from Llama 3.1: {
+    "response": "You've got this! Take your time, I'm here to help.",
+    "emotion_stt": "anxious",
+    "response_type": "supportive"
+}
+2025-09-08 16:45:19,429 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2025-09-08 16:45:19,430 - __main__ - INFO - Received engaging response from Llama 3.1: {
+  "response": "Who's excited to start a new day? What's on the agenda today?",
+  "emotion_stt": "neutral",
+  "response_type": "engaging"
+}
+2025-09-08 16:45:19,430 - __main__ - INFO - Llama responses completed for file: e6eb9acf-6bd3-46c3-8487-e224a4850dbb.webm
+2025-09-08 16:45:19,430 - __main__ - INFO - Generating speech for all LLM responses...
+2025-09-08 16:45:19,430 - __main__ - INFO - Generating speech for text: Have a great day, get ready to tackle it!...
+2025-09-08 16:45:20,092 - __main__ - INFO - Speech generation completed successfully
+2025-09-08 16:45:20,093 - __main__ - INFO - Generating speech for text: You've got this! Take your time, I'm here to help....
+2025-09-08 16:45:20,518 - __main__ - INFO - Speech generation completed successfully
+2025-09-08 16:45:20,518 - __main__ - INFO - Generating speech for text: Who's excited to start a new day? What's on the ag...
+2025-09-08 16:45:21,088 - __main__ - INFO - Speech generation completed successfully
+2025-09-08 16:45:21,088 - __main__ - INFO - Speech generation completed for file: e6eb9acf-6bd3-46c3-8487-e224a4850dbb.webm
+2025-09-08 16:45:21,090 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:45:21] "POST /transcribe HTTP/1.1" 200 -
+2025-09-08 16:45:37,434 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:45:37] "OPTIONS /download-excel HTTP/1.1" 200 -
+2025-09-08 16:45:37,437 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:45:37] "[33mGET /download-excel HTTP/1.1[0m" 404 -
+2025-09-08 16:45:52,610 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:45:52] "OPTIONS /save-to-excel HTTP/1.1" 200 -
+2025-09-08 16:45:52,613 - __main__ - INFO - Saving data to Excel: {'statement': 'It’s time to get ready', 'actual_emotion': '', 'detected_emotion': 'angry', 'selected_response_type': 'engaging', 'selected_response': "Who's excited to start a new day? What's on the agenda today?", 'rating': 4, 'transcript': " It's time to get ready.", 'session_id': 'session_1757330090298_8lz49oboz', 'timestamp': '2025-09-08T11:15:52.601Z'}
+2025-09-08 16:45:52,671 - __main__ - INFO - Data saved to Excel file: emotion_detector_data.xlsx
+2025-09-08 16:45:52,672 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:45:52] "POST /save-to-excel HTTP/1.1" 200 -
+2025-09-08 16:46:04,211 - werkzeug - INFO -  * Detected change in '/Users/viditjain/Desktop/Emotion Detector/backend/app.py', reloading
+2025-09-08 16:46:05,388 - werkzeug - INFO -  * Restarting with watchdog (fsevents)
+2025-09-08 16:46:09,965 - __main__ - INFO - Starting Emotion Detector backend application
+2025-09-08 16:46:09,965 - __main__ - INFO - Upload folder: uploads
+2025-09-08 16:46:09,965 - __main__ - INFO - Loading Whisper model...
+2025-09-08 16:46:13,170 - __main__ - INFO - Whisper model loaded successfully
+2025-09-08 16:46:13,171 - __main__ - INFO - Loading emotion detection model...
+2025-09-08 16:46:13,243 - __main__ - INFO - Emotion detection model loaded successfully
+2025-09-08 16:46:13,309 - werkzeug - WARNING -  * Debugger is active!
+2025-09-08 16:46:13,341 - werkzeug - INFO -  * Debugger PIN: 586-666-264
+2025-09-08 16:46:13,363 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:46:13] "OPTIONS /download-excel HTTP/1.1" 200 -
+2025-09-08 16:46:13,365 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:46:13] "OPTIONS /download-excel HTTP/1.1" 200 -
+2025-09-08 16:46:13,366 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:46:13] "OPTIONS /download-excel HTTP/1.1" 200 -
+2025-09-08 16:46:13,366 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:46:13] "OPTIONS /download-excel HTTP/1.1" 200 -
+2025-09-08 16:46:13,368 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:46:13] "GET /download-excel HTTP/1.1" 200 -
+2025-09-08 16:46:13,369 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:46:13] "[36mGET /download-excel HTTP/1.1[0m" 304 -
+2025-09-08 16:46:13,370 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:46:13] "[36mGET /download-excel HTTP/1.1[0m" 304 -
+2025-09-08 16:46:13,370 - werkzeug - INFO - 127.0.0.1 - - [08/Sep/2025 16:46:13] "[36mGET /download-excel HTTP/1.1[0m" 304 -
